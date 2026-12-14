@@ -1,0 +1,17 @@
+# De landingspagina is een eigen Netlify-site, los van de app. Zet in Netlify
+# bij deze site "Base directory" op `landing`; dan leest Netlify dit bestand en
+# niet dat in de root. Zo verandert een wijziging aan de landingspagina niets
+# aan de app die het team op zaterdag gebruikt, en andersom.
+#
+# Er valt niets te bouwen: het zijn gewone HTML-bestanden.
+
+[build]
+  publish = "."
+  command = ""
+
+# Netlify zet .html er niet achter in de adresbalk, dus /bedankt werkt ook.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"

@@ -1,0 +1,332 @@
+/*
+ * Landingspagina. Eén stylesheet voor index en bedankt, zonder build en zonder
+ * externe fonts: de pagina moet ook op een telefoon langs het veld snel laden.
+ *
+ * Kleuren: marineblauw voor de vlakken, geel voor de ene actie (aanmelden), en
+ * het groen en rood van de app zelf voor erin en eruit in de telefoon.
+ */
+
+:root {
+  --achtergrond: #0b1a33;
+  --paneel: #132a4f;
+  --rand: #2a4c7f;
+  --tekst: #f2f6fb;
+  --tekst-zacht: #b3c6de;
+  --accent: #ffd400;
+  --op-accent: #0b1a33;
+  --gras: #1b7a4b;
+  --erin: #4ade80;
+  --eruit: #f87171;
+  --radius: 14px;
+  --breedte: 1080px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--achtergrond);
+  color: var(--tekst);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-size: 17px;
+  line-height: 1.55;
+  -webkit-text-size-adjust: 100%;
+}
+
+a { color: var(--accent); }
+
+h1, h2, h3 { line-height: 1.15; margin: 0 0 0.5em; }
+h1 { font-size: clamp(2.2rem, 5.5vw, 3.6rem); letter-spacing: -0.02em; }
+h2 { font-size: clamp(1.6rem, 3.5vw, 2.2rem); letter-spacing: -0.01em; }
+h3 { font-size: 1.1rem; }
+p { margin: 0 0 1em; }
+
+main > section {
+  max-width: var(--breedte);
+  margin: 0 auto;
+  padding: 72px 24px;
+}
+
+/* --- Bovenbalk --- */
+
+.balk {
+  max-width: var(--breedte);
+  margin: 0 auto;
+  padding: 18px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.merk {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--tekst);
+  text-decoration: none;
+  font-weight: 700;
+}
+.merk img { border-radius: 6px; }
+
+/* --- Knoppen --- */
+
+.knop {
+  display: inline-block;
+  background: var(--accent);
+  color: var(--op-accent);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  border: 0;
+  border-radius: 999px;
+  padding: 14px 26px;
+  cursor: pointer;
+  transition: transform 0.1s ease, background 0.15s ease;
+}
+.knop:hover { background: #ffe14d; }
+.knop:active { transform: translateY(1px); }
+.knop:focus-visible,
+input:focus-visible,
+select:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+.knop-klein { padding: 9px 18px; font-size: 0.95rem; }
+
+.klein { font-size: 0.9rem; color: var(--tekst-zacht); margin-top: 12px; }
+
+/* --- Held --- */
+
+.held {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 56px;
+  align-items: center;
+  padding-top: 40px !important;
+}
+
+.bovenkop {
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.intro { font-size: 1.2rem; color: var(--tekst-zacht); max-width: 34em; margin-bottom: 28px; }
+
+/* De telefoon is een tekening in HTML: geen screenshot die veroudert zodra de
+   app verandert, en scherp op elk scherm. */
+.telefoon {
+  justify-self: center;
+  width: 290px;
+  padding: 12px;
+  border-radius: 40px;
+  background: #050d1c;
+  border: 1px solid var(--rand);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45);
+}
+.scherm {
+  border-radius: 30px;
+  overflow: hidden;
+  background: var(--achtergrond);
+  padding: 16px 14px 14px;
+  display: grid;
+  gap: 10px;
+}
+.scherm-kop {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  color: var(--tekst-zacht);
+}
+.klok { font-variant-numeric: tabular-nums; color: var(--tekst); font-weight: 700; }
+
+.wisselkaart {
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--paneel);
+  font-size: 0.88rem;
+}
+.wisselkaart-kop {
+  background: var(--accent);
+  color: var(--op-accent);
+  font-weight: 800;
+  padding: 6px 12px;
+}
+.wissel {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr auto;
+  gap: 8px;
+  align-items: center;
+  padding: 7px 12px;
+}
+.wissel + .wissel { border-top: 1px solid var(--rand); }
+.eruit { color: var(--eruit); font-weight: 600; }
+.erin { color: var(--erin); font-weight: 600; }
+.pijl { color: var(--tekst-zacht); }
+.plek {
+  font-size: 0.75rem;
+  font-weight: 700;
+  border: 1px solid var(--rand);
+  border-radius: 6px;
+  padding: 1px 6px;
+}
+
+.veld {
+  position: relative;
+  height: 230px;
+  border-radius: 10px;
+  background:
+    linear-gradient(transparent calc(50% - 1px), rgba(255,255,255,0.5) calc(50% - 1px), rgba(255,255,255,0.5) calc(50% + 1px), transparent calc(50% + 1px)),
+    repeating-linear-gradient(180deg, var(--gras) 0 23px, #1d824f 23px 46px);
+  border: 2px solid rgba(255, 255, 255, 0.5);
+}
+.stip {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  margin: -8px 0 0 -8px;
+  border-radius: 50%;
+  background: var(--tekst);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+}
+.stip-erin { background: var(--erin); box-shadow: 0 0 0 4px rgba(74, 222, 128, 0.35); }
+.stip-keeper { background: var(--accent); }
+
+.bank { font-size: 0.8rem; color: var(--tekst-zacht); text-align: center; }
+
+/* --- Stappen --- */
+
+.stappen ol {
+  list-style: none;
+  padding: 0;
+  margin: 32px 0 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  counter-reset: stap;
+}
+.stappen li {
+  counter-increment: stap;
+  background: var(--paneel);
+  border-radius: var(--radius);
+  padding: 26px 24px 20px;
+}
+.stappen li::before {
+  content: counter(stap);
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--op-accent);
+  font-weight: 800;
+  margin-bottom: 16px;
+}
+.stappen p, .punten p { color: var(--tekst-zacht); margin: 0; }
+
+/* --- Punten --- */
+
+.raster {
+  margin-top: 32px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px 40px;
+}
+.raster article {
+  border-top: 2px solid var(--rand);
+  padding-top: 18px;
+}
+
+/* --- Aanmelden --- */
+
+.aanmelden {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 56px;
+  align-items: start;
+}
+.aanmelden-tekst p { color: var(--tekst-zacht); font-size: 1.1rem; }
+
+.formulier {
+  background: var(--paneel);
+  border: 1px solid var(--rand);
+  border-radius: var(--radius);
+  padding: 28px;
+  display: grid;
+  gap: 6px;
+}
+.formulier label { font-weight: 600; font-size: 0.95rem; margin-top: 10px; display: block; }
+.formulier .twee label { margin-bottom: 6px; }
+.optioneel { font-weight: 400; color: var(--tekst-zacht); }
+.formulier input,
+.formulier select {
+  width: 100%;
+  font: inherit;
+  color: var(--tekst);
+  background: var(--achtergrond);
+  border: 1px solid var(--rand);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+.formulier input::placeholder { color: #6f86a6; }
+.formulier .knop { margin-top: 18px; width: 100%; }
+.twee { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.verborgen { position: absolute; left: -9999px; }
+
+/* --- Vragen --- */
+
+.vragen { max-width: 760px !important; }
+details {
+  border-bottom: 1px solid var(--rand);
+  padding: 16px 0;
+}
+summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+details p { color: var(--tekst-zacht); margin: 10px 0 0; }
+
+/* --- Voet --- */
+
+.voet {
+  text-align: center;
+  color: var(--tekst-zacht);
+  font-size: 0.9rem;
+  padding: 32px 24px 48px;
+  border-top: 1px solid var(--paneel);
+}
+
+/* --- Bedankt --- */
+
+.bedankt {
+  min-height: 70vh;
+  display: grid;
+  place-content: center;
+  text-align: center;
+}
+.bedankt p { color: var(--tekst-zacht); font-size: 1.15rem; max-width: 30em; }
+
+/* --- Smal scherm --- */
+
+@media (max-width: 820px) {
+  main > section { padding: 48px 20px; }
+  .held, .aanmelden { grid-template-columns: 1fr; gap: 40px; }
+  .stappen ol { grid-template-columns: 1fr; }
+  .telefoon { width: 270px; }
+}
+
+@media (max-width: 420px) {
+  .twee { grid-template-columns: 1fr; }
+  .balk .knop-klein { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .knop { transition: none; }
+}
